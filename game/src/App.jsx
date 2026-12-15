@@ -20,6 +20,7 @@ import {
 import { STORY, applyStoryResult } from './data/story'
 import { evaluateObjectives, starsFor } from './lib/objectives'
 import { audio } from './game/audio'
+import { narrator } from './game/narration'
 
 const DEFAULT_SETTINGS = { difficulty: 'profissional', sound: true }
 
@@ -35,10 +36,14 @@ export default function App() {
   useEffect(() => {
     save('settings', settings)
     audio.setEnabled(settings.sound)
+    narrator.setEnabled(settings.sound)
   }, [settings])
 
   useEffect(() => {
-    const unlock = () => audio.init()
+    const unlock = () => {
+      audio.init()
+      narrator.init()
+    }
     window.addEventListener('pointerdown', unlock, { once: true })
     window.addEventListener('keydown', unlock, { once: true })
     return () => {
@@ -49,6 +54,7 @@ export default function App() {
 
   const startMatch = (cfg, back) => {
     audio.init()
+    narrator.init()
     setMatchConfig({ ...cfg, id: Date.now() })
     setReturnTo(back)
     setScreen('match')

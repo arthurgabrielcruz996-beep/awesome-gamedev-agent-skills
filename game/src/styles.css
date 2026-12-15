@@ -1890,6 +1890,20 @@ kbd {
 .feed-item.save { border-color: var(--gold); }
 .feed-item.finta { border-color: var(--pink); }
 .feed-item.tackle { border-color: #ff9b5e; }
+.feed-item.narration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-color: var(--gold);
+  background: rgba(28, 20, 4, 0.82);
+  color: #fff4d2;
+  font-weight: 800;
+  font-size: 13px;
+}
+.feed-item.narration .icon {
+  flex: none;
+  color: var(--gold);
+}
 
 @keyframes slideIn {
   from { opacity: 0; transform: translateX(-8px); }
@@ -2251,6 +2265,10 @@ kbd {
   .feed-item {
     font-size: 10px;
     padding: 5px 8px;
+  }
+
+  .feed-item.narration {
+    font-size: 11px;
   }
 
   .objectives-card {

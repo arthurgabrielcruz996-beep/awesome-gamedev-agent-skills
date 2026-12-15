@@ -127,6 +127,22 @@ class GameAudio {
     setTimeout(() => this.setCrowd(this.crowdLevel, 4), 1200)
   }
 
+  superShot() {
+    if (!this.ctx || !this.enabled) return
+    this.tone({ freq: 170, endFreq: 1500, type: 'sawtooth', gain: 0.12, attack: 0.02, decay: 0.4 })
+    this.burst({ gain: 0.14, decay: 0.42, freq: 2800, type: 'bandpass' })
+    this.tone({ freq: 95, endFreq: 38, type: 'sine', gain: 0.26, decay: 0.34, delay: 0.32 })
+    this.burst({ gain: 0.18, decay: 0.3, freq: 900, type: 'lowpass', delay: 0.32 })
+  }
+
+  cheer() {
+    if (!this.ctx || !this.enabled) return
+    this.setCrowd(0.3, 0.35)
+    this.burst({ gain: 0.16, decay: 1.8, freq: 1200, type: 'lowpass' })
+    this.burst({ gain: 0.07, decay: 1.1, freq: 3200, type: 'bandpass', delay: 0.14 })
+    setTimeout(() => this.setCrowd(this.crowdLevel, 5), 1800)
+  }
+
   save() {
     this.burst({ gain: 0.2, decay: 0.14, freq: 700, type: 'lowpass' })
     this.tone({ freq: 90, endFreq: 60, gain: 0.14, decay: 0.1 })

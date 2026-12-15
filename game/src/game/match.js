@@ -23,6 +23,7 @@ import { createPlayerObject, animatePlayer } from './player'
 import { createInput } from './input'
 import { updateAI } from './ai'
 import { audio } from './audio'
+import { narrator } from './narration'
 import { clamp, damp, lerp, rand, dist } from '../lib/utils'
 
 const FINTA_LABEL = { elastico: 'Elástico', chapeu: 'Chapéu', corte: 'Corte seco' }
@@ -452,7 +453,12 @@ export function createMatch({ canvas, config, onHud, onEvent, onEnd }) {
 
     audio.kick(0.55 + charge * 0.45)
     addShake(0.12 + charge * (type.id === 'superchute' ? 0.75 : 0.28))
-    emit(`${type.name} de ${p.name}!`, 'shot')
+    if (type.id === 'superchute') {
+      audio.superShot()
+      emit(narrator.superShot(p.name), 'narration')
+    } else {
+      emit(`${type.name} de ${p.name}!`, 'shot')
+    }
   }
 
   function finta(p, kind) {
@@ -729,11 +735,14 @@ export function createMatch({ canvas, config, onHud, onEvent, onEnd }) {
     state.charge = 0
     trajLine.visible = false
     audio.goal()
+    audio.cheer()
     audio.net()
     addShake(0.9)
     spawnConfetti()
     const typeName = SHOTS[type]?.name || 'Finalização'
-    emit(`GOOOOL! ${scorer ? scorer.name : side.team.name} — ${typeName}`, 'goal')
+    const scorerName = scorer ? scorer.name : side.team.name
+    narrator.goal(scorerName)
+    emit(`GOOOOL! ${scorerName} — ${typeName}`, 'narration')
   }
 
   // ---------- input ----------
@@ -1367,6 +1376,7 @@ export function createMatch({ canvas, config, onHud, onEvent, onEnd }) {
 
   function dispose() {
     cancelAnimationFrame(raf)
+    narrator.stop()
     window.removeEventListener('resize', onResize)
     input.dispose()
     scene.traverse((obj) => {

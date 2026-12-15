@@ -2,6 +2,7 @@ import { SHOTS, SHOT_ORDER } from '../game/constants'
 import { isObjectiveDone } from '../lib/objectives'
 import { tapVirtual } from '../game/input'
 import TeamBadge from './TeamBadge'
+import Icon from './Icon'
 
 const touch = typeof window !== 'undefined' && navigator.maxTouchPoints > 0
 
@@ -39,6 +40,7 @@ export default function HUD({ hud, config }) {
       <div className="feed">
         {hud.feed.map((f) => (
           <div key={f.id} className={`feed-item ${f.kind}`}>
+            {f.kind === 'narration' && <Icon name="mic" size={12} />}
             {f.text}
           </div>
         ))}
