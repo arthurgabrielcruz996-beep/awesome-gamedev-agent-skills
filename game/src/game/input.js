@@ -31,6 +31,20 @@ export function createInput(target = window) {
       return false
     },
     endFrame: () => pressed.clear(),
+    // Virtual (touch) input: mirrors the keyboard state the engine already reads.
+    set: (code, down) => {
+      if (down) {
+        if (!keys.has(code)) pressed.add(code)
+        keys.add(code)
+      } else {
+        keys.delete(code)
+      }
+    },
+    tap: (code) => pressed.add(code),
+    releaseAll: () => {
+      keys.clear()
+      pressed.clear()
+    },
     dispose: () => {
       target.removeEventListener('keydown', onDown)
       target.removeEventListener('keyup', onUp)

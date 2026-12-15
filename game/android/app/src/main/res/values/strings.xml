@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ultra FC 27</string>
+    <string name="title_activity_main">Ultra FC 27</string>
+    <string name="package_name">com.ultrafc27.game</string>
+    <string name="custom_url_scheme">com.ultrafc27.game</string>
+</resources>

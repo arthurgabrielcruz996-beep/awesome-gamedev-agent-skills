@@ -4,6 +4,7 @@ import ModeCard from '../components/ModeCard'
 import Icon, { MuteIcon } from '../components/Icon'
 import { getTeam } from '../data/teams'
 import { STORY } from '../data/story'
+import { isTouchDevice } from '../lib/utils'
 
 const DIFFS = [
   ['amador', 'Amador'],
@@ -87,7 +88,9 @@ export default function MainMenu({ settings, setSettings, career, story, onQuick
           </div>
         </div>
 
-        <p className="menu-note">Jogo 3D no navegador · teclado necessário</p>
+        <p className="menu-note">
+          {isTouchDevice() ? 'Jogo 3D · toque na tela para jogar' : 'Jogo 3D no navegador · teclado necessário'}
+        </p>
       </div>
     </div>
   )

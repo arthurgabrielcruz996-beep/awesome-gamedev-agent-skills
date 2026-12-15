@@ -10,3 +10,10 @@ export const normalize = (x, z) => {
   return { x: x / l, z: z / l }
 }
 export const round1 = (n) => Math.round(n * 10) / 10
+// `?touch=1` forces the on-screen controls on a desktop browser.
+export const isTouchDevice = () =>
+  typeof window !== 'undefined' &&
+  (navigator.maxTouchPoints > 0 ||
+    'ontouchstart' in window ||
+    window.matchMedia?.('(pointer: coarse)').matches ||
+    new URLSearchParams(window.location.search).has('touch'))

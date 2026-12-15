@@ -1395,6 +1395,11 @@ export function createMatch({ canvas, config, onHud, onEvent, onEnd }) {
     },
     isPaused: () => state.paused,
     getState: () => state,
+    // Touch controls drive the same key codes the keyboard uses.
+    press: (code) => input.set(code, true),
+    release: (code) => input.set(code, false),
+    tap: (code) => input.tap(code),
+    releaseAll: () => input.releaseAll(),
   }
 
   if (import.meta.env.DEV) {

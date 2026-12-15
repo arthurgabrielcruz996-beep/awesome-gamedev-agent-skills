@@ -4,6 +4,8 @@ import HUD from '../components/HUD'
 import PostMatch from '../components/PostMatch'
 import PauseOverlay from '../components/PauseOverlay'
 import ControlsHelp from '../components/ControlsHelp'
+import TouchControls from '../components/TouchControls'
+import { isTouchDevice } from '../lib/utils'
 
 export default function MatchScreen({ config, onExit }) {
   const canvasRef = useRef(null)
@@ -13,6 +15,7 @@ export default function MatchScreen({ config, onExit }) {
   const [paused, setPaused] = useState(false)
   const [showControls, setShowControls] = useState(false)
   const [runId, setRunId] = useState(0)
+  const [touch] = useState(isTouchDevice)
 
   useEffect(() => {
     const engine = createMatch({
@@ -41,6 +44,7 @@ export default function MatchScreen({ config, onExit }) {
   const togglePause = useCallback(() => {
     setPaused((prev) => {
       const next = !prev
+      if (next) engineRef.current?.releaseAll?.()
       engineRef.current?.setPaused(next)
       return next
     })
@@ -65,9 +69,10 @@ export default function MatchScreen({ config, onExit }) {
   }
 
   return (
-    <div className="match-screen">
+    <div className={`match-screen${touch ? ' touch' : ''}`}>
       <canvas ref={canvasRef} className="match-canvas" />
       {hud && <HUD hud={hud} config={config} />}
+      {touch && !paused && !result && <TouchControls engine={engineRef} onPause={togglePause} />}
       {paused && !result && (
         <PauseOverlay
           onResume={() => {

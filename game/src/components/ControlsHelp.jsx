@@ -25,6 +25,10 @@ export default function ControlsHelp({ onClose }) {
         </button>
         <h2>Controles</h2>
         <p className="panel-sub">No ataque, segure Espaço e escolha o tipo de chute. A linha pontilhada mostra a trajetória.</p>
+        <p className="panel-sub">
+          No celular: direcional à esquerda, segure CHUTAR e solte para bater, e os botões à direita fazem passe, cruzamento,
+          finta, troca de jogador e corrida.
+        </p>
         <div className="controls-grid">
           {ROWS.map(([key, label]) => (
             <div className="control-row" key={key}>

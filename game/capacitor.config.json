@@ -1,0 +1,9 @@
+{
+  "appId": "com.ultrafc27.game",
+  "appName": "Ultra FC 27",
+  "webDir": "dist",
+  "backgroundColor": "#050912",
+  "android": {
+    "backgroundColor": "#050912"
+  }
+}
