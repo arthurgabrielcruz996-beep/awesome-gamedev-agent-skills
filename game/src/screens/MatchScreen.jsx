@@ -4,6 +4,11 @@ import HUD from '../components/HUD'
 import PostMatch from '../components/PostMatch'
 import PauseOverlay from '../components/PauseOverlay'
 import ControlsHelp from '../components/ControlsHelp'
+import TouchPad from '../components/TouchPad'
+
+const isTouchDevice = () =>
+  typeof window !== 'undefined' &&
+  (navigator.maxTouchPoints > 0 || 'ontouchstart' in window)
 
 export default function MatchScreen({ config, onExit }) {
   const canvasRef = useRef(null)
@@ -65,9 +70,12 @@ export default function MatchScreen({ config, onExit }) {
   }
 
   return (
-    <div className="match-screen">
+    <div className={`match-screen ${isTouchDevice() ? 'is-touch' : ''}`}>
       <canvas ref={canvasRef} className="match-canvas" />
       {hud && <HUD hud={hud} config={config} />}
+      {hud && !paused && !result && isTouchDevice() && (
+        <TouchPad onPause={togglePause} />
+      )}
       {paused && !result && (
         <PauseOverlay
           onResume={() => {
