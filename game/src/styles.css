@@ -2016,6 +2016,8 @@ kbd {
 }
 
 .shot-pill {
+  pointer-events: auto;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -2427,16 +2429,24 @@ kbd {
 
 .match-screen.is-touch .player-chip {
   position: fixed;
-  top: 54px;
+  top: 76px;
   left: 10px;
   min-width: 0;
   padding: 6px 10px;
 }
 
 .match-screen.is-touch .feed {
-  top: 108px;
+  top: 130px;
 }
 
 .match-screen.is-touch .shot-panel {
   max-width: 320px;
+}
+
+/* Em telas estreitas a barra de chute ocupa duas linhas: sobe os controles */
+@media (max-width: 520px) {
+  .tp-dpad,
+  .tp-actions {
+    bottom: 96px;
+  }
 }
