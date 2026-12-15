@@ -1,6 +1,9 @@
 import { SHOTS, SHOT_ORDER } from '../game/constants'
 import { isObjectiveDone } from '../lib/objectives'
+import { tapVirtual } from '../game/input'
 import TeamBadge from './TeamBadge'
+
+const touch = typeof window !== 'undefined' && navigator.maxTouchPoints > 0
 
 export default function HUD({ hud, config }) {
   const objectives = config.objectives || []
@@ -71,20 +74,22 @@ export default function HUD({ hud, config }) {
         <div className="shot-panel">
           <div className="shot-types">
             {SHOT_ORDER.map((id) => (
-              <span
+              <button
+                type="button"
                 key={id}
                 className={`shot-pill ${hud.shotType === id ? 'active' : ''}`}
                 style={{ '--shot': SHOTS[id].color }}
+                onClick={() => tapVirtual(`Digit${SHOTS[id].key}`)}
               >
                 <em>{SHOTS[id].key}</em>
                 {SHOTS[id].name}
-              </span>
+              </button>
             ))}
           </div>
           <div className={`power-bar ${hud.charging ? 'on' : ''}`}>
             <span className="power-fill" style={{ width: `${Math.round(hud.charge * 100)}%`, background: shot.color }} />
             <span className="power-label">
-              {hud.charging ? `POTÊNCIA ${Math.round(hud.charge * 100)}%` : 'SEGURE ESPAÇO PARA CHUTAR'}
+              {hud.charging ? `POTÊNCIA ${Math.round(hud.charge * 100)}%` : touch ? 'SEGURE O BOTÃO DE CHUTE' : 'SEGURE ESPAÇO PARA CHUTAR'}
             </span>
           </div>
           {hud.charging && (
@@ -94,7 +99,7 @@ export default function HUD({ hud, config }) {
                 <i style={{ left: `${50 + hud.aim * 42}%`, background: shot.color }} />
               </div>
               <span className="aim-arrow">▶</span>
-              <span className="aim-hint">A / D para mirar</span>
+              <span className="aim-hint">{touch ? '◀ ▶ para mirar' : 'A / D para mirar'}</span>
             </div>
           )}
         </div>
